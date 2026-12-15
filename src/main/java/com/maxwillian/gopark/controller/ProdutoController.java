@@ -31,4 +31,17 @@ public class ProdutoController {
     public ProdutoEntity createProduct (@RequestBody ProdutoDto produtoDto){
         return  produtoService.createProduct(produtoDto);
     }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public ProdutoEntity updateProduct(@PathVariable("id") Integer id,
+                                       @RequestBody ProdutoDto produtoDto){
+        return produtoService.atualizarProduto(produtoDto, id);
+    }
+    
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProduct(@PathVariable("id") Integer id) {
+        produtoService.removerProduto(id);
+    }
 }

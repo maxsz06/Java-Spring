@@ -2,6 +2,7 @@ package com.maxwillian.gopark.service;
 
 import com.maxwillian.gopark.database.model.ProdutoEntity;
 import com.maxwillian.gopark.dto.ProdutoDto;
+import com.maxwillian.gopark.exception.NotFoundExepction;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -53,5 +54,22 @@ public class ProdutoService {
 
         produtos.add(novoProduto);
         return novoProduto;
+    }
+
+    public synchronized ProdutoEntity atualizarProduto(ProdutoDto produtoDto, Integer id) {
+        ProdutoEntity produto = produtos.stream()
+                .filter(item -> item.getId().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new NotFoundExepction("Produto não encontrado"));
+
+        produto.setNome(produtoDto.getNome());
+        produto.setPreco(produtoDto.getPreco());
+        produto.setQuantidade(produtoDto.getQuantidade());
+
+        return produto;
+    }
+
+    public synchronized void removerProduto(Integer id) {
+        produtos.removeIf(p -> p.getId().equals(id));
     }
 }
